@@ -1,5 +1,13 @@
 # 🏒 Webcam Air Hockey
 
+<p align="center">
+  <a href="https://airpong-six.vercel.app/">
+    <img src="https://img.shields.io/badge/%F0%9F%8E%AE%20JOGAR%20AGORA-airpong--six.vercel.app-00f0ff?style=for-the-badge&labelColor=0a0f1e" alt="Jogar Agora no Vercel" />
+  </a>
+</p>
+
+> **▶ Jogue agora no navegador (sem instalar nada):** **[https://airpong-six.vercel.app/](https://airpong-six.vercel.app/)**
+
 Jogo arcade 2D estilo **Air Hockey / Pong** com estética neon escura que roda **100% no navegador**. Use a palma da mão na frente da webcam como taco (*mallet*) para rebater o disco (*puck*) e fazer gols contra uma **IA progressiva** ou contra um amigo em **2 jogadores locais na mesma câmera**.
 
 <p align="center">
@@ -47,7 +55,13 @@ Jogo arcade 2D estilo **Air Hockey / Pong** com estética neon escura que roda *
 
 ---
 
-## 🚀 Como Executar Localmente
+## 🚀 Como Jogar
+
+### Online (Recomendado)
+Acesse diretamente: **[https://airpong-six.vercel.app/](https://airpong-six.vercel.app/)**  
+*(Permita o acesso à webcam ou escolha o modo **Mouse / Toque**.)*
+
+### Executar Localmente
 
 > A API de webcam (`getUserMedia`) exige `localhost` ou **HTTPS**.
 
