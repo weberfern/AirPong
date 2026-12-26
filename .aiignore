@@ -1,0 +1,33 @@
+# Obsidian / Cofre metadata e templates
+.obsidian/
+docs/.obsidian/
+docs/09 - Templates/
+
+# Dependências e builds
+node_modules/
+venv/
+.venv/
+dist/
+build/
+
+# Controle de versão
+.git/
+docs/.git/
+
+# Modelos de Visão Computacional e binários
+*.task
+*.wasm
+*.onnx
+*.tflite
+
+# Áudio, imagens e vídeo
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.ico
+*.mp4
+*.webm

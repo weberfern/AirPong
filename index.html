@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Webcam Air Hockey</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <video id="webcam" playsinline autoplay muted></video>
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Mini preview discreto da webcam durante a partida -->
+      <div id="mini-cam-wrap" class="hidden" aria-hidden="true">
+        <canvas id="mini-cam-canvas" width="200" height="112"></canvas>
+        <span id="mini-cam-status" class="cam-pill">Tracking ativo</span>
+      </div>
+
+      <!-- HUD superior durante partida -->
+      <header id="hud" class="hidden">
+        <div class="hud-side hud-p1">
+          <span class="hud-label" id="p1-label">J1</span>
+          <span class="hud-score" id="score-p1">0</span>
+        </div>
+        <div class="hud-center">
+          <span class="hud-target">PRIMEIRO A 7</span>
+          <span class="hud-mode" id="hud-mode-badge">1P vs IA</span>
+        </div>
+        <div class="hud-side hud-p2">
+          <span class="hud-score" id="score-p2">0</span>
+          <span class="hud-label" id="p2-label">IA</span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-mute" class="icon-btn" title="Silenciar/Ativar áudio" aria-label="Alternar áudio">🔊</button>
+          <button id="btn-pause" class="icon-btn" title="Pausar (Espaço ou P)" aria-label="Pausar partida">⏸</button>
+        </div>
+      </header>
+
+      <!-- Overlay IDLE_PERMISSION -->
+      <section id="screen-permission" class="overlay">
+        <div class="panel">
+          <div class="brand-badge">ARCADE WEBCAM 2D</div>
+          <h1 class="title">WEBCAM <span>AIR HOCKEY</span></h1>
+          <p class="subtitle">
+            Use a palma da mão como taco para rebater o disco neon. Primeiro a fazer <strong>7 gols</strong> vence.
+          </p>
+
+          <div class="mode-picker" role="group" aria-label="Modo de jogo">
+            <button class="mode-card selected" data-mode="1p">
+              <strong>1 JOGADOR</strong>
+              <span>vs IA progressiva</span>
+            </button>
+            <button class="mode-card" data-mode="2p">
+              <strong>2 JOGADORES</strong>
+              <span>2 mãos na webcam</span>
+            </button>
+            <button class="mode-card" data-mode="mouse">
+              <strong>MOUSE / TOQUE</strong>
+              <span>Sem câmera</span>
+            </button>
+          </div>
+
+          <div class="status-box" id="loader-status">
+            <span class="dot" id="loader-dot"></span>
+            <span id="loader-text">Escolha um modo e ative a câmera (ou jogue no mouse).</span>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-enable-cam" class="btn primary">ATIVAR CÂMERA</button>
+            <button id="btn-play-mouse" class="btn secondary">JOGAR NO MOUSE</button>
+          </div>
+
+          <div class="records-strip" id="perm-records"></div>
+        </div>
+      </section>
+
+      <!-- Overlay MENU -->
+      <section id="screen-menu" class="overlay hidden">
+        <div class="panel panel-menu">
+          <div class="brand-badge" id="menu-input-badge">WEBCAM PRONTA</div>
+          <h2 class="title">WEBCAM <span>AIR HOCKEY</span></h2>
+          <p class="subtitle" id="menu-hint">
+            Posicione a palma na frente da câmera. A mão esquerda controla o lado azul; em 2P, a direita controla o lado rosa.
+          </p>
+
+          <div class="mode-picker" role="group" aria-label="Selecionar modo">
+            <button class="mode-card selected" data-mode="1p">
+              <strong>1 JOGADOR</strong>
+              <span>vs IA progressiva</span>
+            </button>
+            <button class="mode-card" data-mode="2p">
+              <strong>2 JOGADORES</strong>
+              <span>2 mãos locais</span>
+            </button>
+            <button class="mode-card" data-mode="mouse">
+              <strong>MOUSE / TOQUE</strong>
+              <span>Fallback direto</span>
+            </button>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-start-match" class="btn primary">INICIAR PARTIDA</button>
+            <button id="btn-back-perm" class="btn ghost">CONFIG. CÂMERA</button>
+          </div>
+
+          <div class="records-strip" id="menu-records"></div>
+        </div>
+      </section>
+
+      <!-- Overlay PAUSE -->
+      <section id="screen-pause" class="overlay hidden">
+        <div class="panel panel-compact">
+          <h2 class="title-sm">PAUSADO</h2>
+          <p class="subtitle">Pressione <kbd>Espaço</kbd> ou clique para continuar.</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="btn primary">CONTINUAR</button>
+            <button id="btn-restart-from-pause" class="btn secondary">REINICIAR</button>
+            <button id="btn-menu-from-pause" class="btn ghost">MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overlay GAME_OVER -->
+      <section id="screen-gameover" class="overlay hidden">
+        <div class="panel panel-compact">
+          <div class="brand-badge" id="gameover-badge">FIM DE PARTIDA</div>
+          <h2 class="title-sm" id="gameover-winner">JOGADOR 1 VENCEU!</h2>
+          <div class="final-score">
+            <span class="p1-color" id="final-p1">7</span>
+            <span class="sep">×</span>
+            <span class="p2-color" id="final-p2">4</span>
+          </div>
+          <div class="records-strip" id="gameover-records"></div>
+          <div class="btn-row">
+            <button id="btn-rematch" class="btn primary">REVANCHE</button>
+            <button id="btn-to-menu" class="btn secondary">MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Banner rápido de gol -->
+      <div id="goal-banner" class="hidden">GOL!</div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

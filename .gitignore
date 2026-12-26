@@ -1,0 +1,21 @@
+# Dependências e build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs e sistema
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ambiente
+.env
+.env.*
+
+# Editor / Obsidian local
+.vscode/
+.idea/
+.obsidian/
+docs/.obsidian/
